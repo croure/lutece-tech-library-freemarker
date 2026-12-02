@@ -97,7 +97,8 @@ public abstract class AbstractFreeMarkerTemplateService implements IFreeMarkerTe
     private Map<String, Configuration> _mapConfigurations = new HashMap<>( );
     private String _strDefaultPath;
     private int _nTemplateUpdateDelay;
-    private boolean _bTemplateAutoEscape;
+    /** HTML auto-escaping, on unless a caller that produces no HTML turns it off with setTemplateAutoEscape */
+    private boolean _bTemplateAutoEscape = true;
     private ServletContext _context;
 
     /**

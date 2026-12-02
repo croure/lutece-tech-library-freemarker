@@ -274,6 +274,28 @@ public class AbstractFreeMarkerTemplateServiceTest
     }
 
     /**
+     * HTML auto-escaping is the default: a service on which setTemplateAutoEscape was never called escapes the values
+     * of an HTML template, and one that turns it off writes them as is.
+     */
+    @Test
+    public void testAutoEscapingIsTheDefault( )
+    {
+        Map<String, Object> model = new HashMap<>( );
+        model.put( MARK_VALUE, "<b>a&b</b>" );
+
+        AbstractFreeMarkerTemplateService instance = new AbstractFreeMarkerTemplateServiceImpl( );
+        instance.init( PATH_TEMPLATES );
+        HtmlTemplate html = instance.loadTemplate( PATH_TEMPLATES, FILE_TEMPLATE_ESCAPING_HTML, Locale.FRANCE, model );
+        assertEquals( "<p>&lt;b&gt;a&amp;b&lt;/b&gt;</p>", html.getHtml( ).trim( ) );
+
+        AbstractFreeMarkerTemplateService instanceOff = new AbstractFreeMarkerTemplateServiceImpl( );
+        instanceOff.setTemplateAutoEscape( false );
+        instanceOff.init( PATH_TEMPLATES );
+        html = instanceOff.loadTemplate( PATH_TEMPLATES, FILE_TEMPLATE_ESCAPING_HTML, Locale.FRANCE, model );
+        assertEquals( "<p><b>a&b</b></p>", html.getHtml( ).trim( ) );
+    }
+
+    /**
      * ?url percent-encodes a value written in a URL, in UTF-8.
      */
     @Test

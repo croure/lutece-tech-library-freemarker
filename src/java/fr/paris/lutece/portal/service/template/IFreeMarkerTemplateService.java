@@ -75,10 +75,11 @@ public interface IFreeMarkerTemplateService
     void setTemplateUpdateDelay( int nTemplateUpdateDelay );
 
     /**
-     * Set the template autoescaping
+     * Set the template autoescaping. HTML auto-escaping is on by default: a service that is not told anything escapes the
+     * values its HTML templates write.
      * 
      * @param bTemplateAutoEscape
-     *            true to enable autoescaping
+     *            true to enable autoescaping (the default), false for a service that produces no HTML
      */
     void setTemplateAutoEscape( boolean bTemplateAutoEscape );
 
